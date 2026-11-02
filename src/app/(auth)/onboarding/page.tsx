@@ -35,7 +35,7 @@ export default function OnboardingPage() {
 
   const handleFinish = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push("/dashboard/my-listings");
+    router.push("/my-listings");
   };
 
   return (

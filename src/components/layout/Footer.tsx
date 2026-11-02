@@ -126,7 +126,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/my-listings/create" className="hover:text-mercury-400 transition-colors">
+                <Link href="/my-listings/create" className="hover:text-mercury-400 transition-colors">
                   Post Your Room (Free)
                 </Link>
               </li>

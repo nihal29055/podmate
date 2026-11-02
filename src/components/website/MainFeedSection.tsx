@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Wifi,
   Wind,
@@ -15,6 +16,7 @@ import {
   Briefcase,
   Users,
   Home,
+  ArrowRight,
 } from "lucide-react";
 import { ListingItem } from "./RoomDetailModal";
 
@@ -282,17 +284,17 @@ export default function MainFeedSection({
 
               {/* Bottom Action Footer */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectListing(item);
-                  }}
-                  className="text-xs font-bold text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-50"
+                <Link
+                  href={`/listing/${item.id}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-xs font-bold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-1"
                 >
-                  View Details
-                </button>
+                  <span>Details</span>
+                  <ArrowRight className="w-3 h-3 text-slate-400" />
+                </Link>
 
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onMessageFlatmate(item);

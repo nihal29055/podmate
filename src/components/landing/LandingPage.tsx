@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Navbar from "../layout/Navbar";
 import Footer from "../layout/Footer";
 import HeroSection from "../website/HeroSection";
@@ -12,6 +13,7 @@ import InboxChatDrawer from "../website/InboxChatDrawer";
 import CostBreakdownWidget from "../listings/CostBreakdownWidget";
 import ReportBrokerModal from "../trust/ReportBrokerModal";
 import ConnectRequestModal from "../requests/ConnectRequestModal";
+import InteractiveMap from "../map/InteractiveMap";
 import { TECH_PARKS } from "@/lib/constants/tech-parks";
 import {
   ShieldCheck,
@@ -315,8 +317,8 @@ export default function LandingPage() {
 
         {/* 4. Bengaluru Tech Hubs Explorer */}
         <section className="py-12 bg-slate-50 border-b border-slate-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <span className="text-xs uppercase font-extrabold tracking-wider text-teal-700 bg-teal-100/70 px-3 py-1 rounded-full">
                   Tech Park Hubs
@@ -331,15 +333,20 @@ export default function LandingPage() {
               </p>
             </div>
 
+            {/* Interactive Corridor Map */}
+            <InteractiveMap onSelectPark={(slug) => handleSearch("", slug, "")} />
+
             {/* Tech Park Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {TECH_PARKS.map((park) => (
                 <div
                   key={park.id}
-                  onClick={() => handleSearch("", park.name, "")}
-                  className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-teal-400 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-teal-400 hover:shadow-md transition-all group flex flex-col justify-between"
                 >
-                  <div>
+                  <div
+                    onClick={() => handleSearch("", park.name, "")}
+                    className="cursor-pointer"
+                  >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">
                         {park.activeListingsCount} Active Listings
@@ -358,15 +365,24 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-slate-100 flex flex-wrap gap-1">
-                    {park.companies.slice(0, 3).map((comp, idx) => (
-                      <span
-                        key={idx}
-                        className="text-[9px] font-semibold text-sky-800 bg-sky-50 px-1.5 py-0.5 rounded"
-                      >
-                        {comp}
-                      </span>
-                    ))}
+                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
+                    <div className="flex flex-wrap gap-1">
+                      {park.companies.slice(0, 2).map((comp, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[9px] font-semibold text-sky-800 bg-sky-50 px-1.5 py-0.5 rounded"
+                        >
+                          {comp}
+                        </span>
+                      ))}
+                    </div>
+                    <Link
+                      href={`/city/bengaluru/${park.slug}`}
+                      className="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-0.5"
+                    >
+                      <span>Explore</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
                   </div>
                 </div>
               ))}

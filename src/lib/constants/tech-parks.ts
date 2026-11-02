@@ -7,6 +7,10 @@ export interface TechPark {
   metroStation: string;
   avgRent: string;
   activeListingsCount: number;
+  coords: {
+    lat: number;
+    lng: number;
+  };
 }
 
 export const TECH_PARKS: TechPark[] = [
@@ -19,6 +23,10 @@ export const TECH_PARKS: TechPark[] = [
     metroStation: "ITPL Metro Station (Purple Line)",
     avgRent: "₹11,500 - ₹16,000",
     activeListingsCount: 142,
+    coords: {
+      lat: 12.9863,
+      lng: 77.7377,
+    },
   },
   {
     id: "manyata-hebbal",
@@ -29,6 +37,10 @@ export const TECH_PARKS: TechPark[] = [
     metroStation: "Nagawara Metro Station (Upcoming / Blue Line)",
     avgRent: "₹10,000 - ₹15,000",
     activeListingsCount: 98,
+    coords: {
+      lat: 13.0489,
+      lng: 77.62,
+    },
   },
   {
     id: "ecity-phase1",
@@ -39,6 +51,10 @@ export const TECH_PARKS: TechPark[] = [
     metroStation: "Electronic City Metro Station (Yellow Line)",
     avgRent: "₹8,500 - ₹13,000",
     activeListingsCount: 86,
+    coords: {
+      lat: 12.8452,
+      lng: 77.6602,
+    },
   },
   {
     id: "orr-bellandur",
@@ -49,6 +65,10 @@ export const TECH_PARKS: TechPark[] = [
     metroStation: "Kadubeesanahalli Metro (ORR Line)",
     avgRent: "₹13,000 - ₹19,000",
     activeListingsCount: 175,
+    coords: {
+      lat: 12.926,
+      lng: 77.6762,
+    },
   },
   {
     id: "bagmane-cvraman",
@@ -59,6 +79,10 @@ export const TECH_PARKS: TechPark[] = [
     metroStation: "Baiyappanahalli Metro Station",
     avgRent: "₹12,500 - ₹18,000",
     activeListingsCount: 64,
+    coords: {
+      lat: 12.9818,
+      lng: 77.6616,
+    },
   },
   {
     id: "koramangala-startup",
@@ -69,6 +93,9 @@ export const TECH_PARKS: TechPark[] = [
     metroStation: "Sony World / HSR Layout",
     avgRent: "₹14,000 - ₹22,000",
     activeListingsCount: 110,
+    coords: {
+      lat: 12.9121,
+      lng: 77.6446,
+    },
   },
 ];
-

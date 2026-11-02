@@ -69,7 +69,7 @@ export default function CreateListingDashboardPage() {
       });
 
       if (res.ok) {
-        router.push("/dashboard/my-listings");
+        router.push("/my-listings");
       }
     } catch {
       alert("Failed to publish listing.");
@@ -82,7 +82,7 @@ export default function CreateListingDashboardPage() {
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <Link
-          href="/dashboard/my-listings"
+          href="/my-listings"
           className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />

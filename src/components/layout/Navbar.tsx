@@ -122,7 +122,7 @@ export default function Navbar({
               Tech Cohorts
             </Link>
             <Link
-              href="/dashboard/my-listings"
+              href="/my-listings"
               className="px-3 py-1.5 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-colors"
             >
               Dashboard
@@ -143,7 +143,7 @@ export default function Navbar({
 
             {/* Post a Listing CTA */}
             <Link
-              href="/dashboard/my-listings/create"
+              href="/my-listings/create"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-mercury-600 to-mercury-500 hover:opacity-95 text-white text-xs font-bold shadow-sm shadow-mercury-500/20 transition-all active:scale-95"
             >
               <PlusCircle className="w-4 h-4" />
@@ -152,7 +152,7 @@ export default function Navbar({
 
             {/* Inbox / Messages Button */}
             <Link
-              href="/dashboard/requests"
+              href="/requests"
               className="relative p-2 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
               title="Requests & Inquiries"
             >
@@ -165,7 +165,7 @@ export default function Navbar({
             </Link>
 
             {/* User Profile Avatar with Verified Badge */}
-            <Link href="/dashboard/profile" className="relative flex items-center gap-2 pl-1" title="My Profile">
+            <Link href="/profile" className="relative flex items-center gap-2 pl-1" title="My Profile">
               <div className="relative">
                 <img
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"

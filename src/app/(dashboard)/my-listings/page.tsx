@@ -36,7 +36,7 @@ export default function MyListingsPage() {
         </div>
 
         <Link
-          href="/dashboard/my-listings/create"
+          href="/my-listings/create"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-mercury-600 to-mercury-500 text-white font-bold text-xs shadow-md shadow-mercury-500/20 hover:opacity-95 transition-all self-start sm:self-auto"
         >
           <PlusCircle className="w-4 h-4" />
@@ -93,7 +93,7 @@ export default function MyListingsPage() {
               Have an extra room in your flat? Post it in 2 minutes.
             </p>
             <Link
-              href="/dashboard/my-listings/create"
+              href="/my-listings/create"
               className="px-5 py-2.5 rounded-full bg-mercury-600 text-white font-bold text-xs"
             >
               Post a Room
@@ -145,7 +145,7 @@ export default function MyListingsPage() {
                   View Public
                 </Link>
                 <Link
-                  href={`/dashboard/my-listings/edit/${item.id}`}
+                  href={`/my-listings/edit/${item.id}`}
                   className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors"
                   title="Edit Listing"
                 >

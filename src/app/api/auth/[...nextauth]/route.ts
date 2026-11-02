@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   return NextResponse.json({
-    url: "/dashboard/my-listings",
+    url: "/my-listings",
     ok: true,
   });
 }

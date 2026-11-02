@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   X,
   Share2,
@@ -19,6 +20,7 @@ import {
   Car,
   Briefcase,
   AlertTriangle,
+  ArrowRight,
 } from "lucide-react";
 
 export interface ListingItem {
@@ -296,13 +298,20 @@ export default function RoomDetailModal({
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <Link
+              href={`/listing/${listing.id}`}
+              className="px-4 py-2.5 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-xs flex items-center gap-1.5 transition-colors"
+            >
+              <span>Full Page</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
             <button
               onClick={() => onMessage(listing)}
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold text-sm shadow-md shadow-teal-500/25 hover:opacity-95 transition-all flex items-center gap-2"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-teal-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-teal-500/25 hover:opacity-95 transition-all flex items-center gap-2"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>Message Verified Flatmate</span>
+              <span>Message Flatmate</span>
             </button>
           </div>
         </div>

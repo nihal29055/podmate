@@ -28,11 +28,11 @@ export default function DashboardLayout({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { label: "My Listings", href: "/dashboard/my-listings", icon: Home },
-    { label: "Post a Listing", href: "/dashboard/my-listings/create", icon: PlusCircle },
-    { label: "Connection Requests", href: "/dashboard/requests", icon: MessageSquare, badge: 2 },
-    { label: "Saved Rooms", href: "/dashboard/saved", icon: Heart },
-    { label: "My Profile & Badges", href: "/dashboard/profile", icon: User },
+    { label: "My Listings", href: "/my-listings", icon: Home },
+    { label: "Post a Listing", href: "/my-listings/create", icon: PlusCircle },
+    { label: "Connection Requests", href: "/requests", icon: MessageSquare, badge: 2 },
+    { label: "Saved Rooms", href: "/saved", icon: Heart },
+    { label: "My Profile & Badges", href: "/profile", icon: User },
     { label: "Explore Tech Parks", href: "/search", icon: Compass },
   ];
 

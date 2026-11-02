@@ -21,7 +21,7 @@ export default function EditListingPage() {
     e.preventDefault();
     setSaved(true);
     setTimeout(() => {
-      router.push("/dashboard/my-listings");
+      router.push("/my-listings");
     }, 1000);
   };
 
@@ -29,7 +29,7 @@ export default function EditListingPage() {
     <div className="max-w-xl mx-auto space-y-5">
       <div className="flex items-center gap-3">
         <Link
-          href="/dashboard/my-listings"
+          href="/my-listings"
           className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600"
         >
           <ArrowLeft className="w-4 h-4" />
