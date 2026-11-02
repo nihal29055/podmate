@@ -1,0 +1,10 @@
+{
+  "name": "PodMate",
+  "short_name": "PodMate",
+  "description": "Find your ideal flatmates and coliving pods with PodMate",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}
+
