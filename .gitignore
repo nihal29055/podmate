@@ -1,0 +1,83 @@
+# ==========================================
+# 1. Dependencies
+# ==========================================
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ==========================================
+# 2. Next.js & Build Outputs
+# ==========================================
+/.next/
+/out/
+/build
+/dist
+next-env.d.ts
+
+# ==========================================
+# 3. Environment Variables & Secrets (CRITICAL)
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+# Keep the template file tracked in Git
+!.env.example
+
+# ==========================================
+# 4. Supabase CLI & Local Dev
+# ==========================================
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# ==========================================
+# 5. Deployment (Vercel / Cloudflare)
+# ==========================================
+.vercel
+.wrangler
+.open-next
+
+# ==========================================
+# 6. TypeScript & Caching
+# ==========================================
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.swc
+
+# ==========================================
+# 7. Testing & Coverage
+# ==========================================
+/coverage
+/.nyc_output
+playwright-report/
+test-results/
+
+# ==========================================
+# 8. Logs & Debug
+# ==========================================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# ==========================================
+# 9. OS & Editor Files (Windows / macOS / VS Code)
+# ==========================================
+.DS_Store
+*.pem
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
