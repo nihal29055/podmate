@@ -58,11 +58,11 @@ export default function RequestsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-display">
           Connection Requests &amp; Inquiries
         </h1>
-        <p className="text-xs text-slate-500 mt-0.5">
-          Verified flatmates who want to connect directly regarding your space in Whitefield.
+        <p className="text-xs text-zinc-400 mt-0.5 font-sans">
+          Verified flatmates who want to connect directly regarding your space.
         </p>
       </div>
 
@@ -70,16 +70,16 @@ export default function RequestsPage() {
         {requestsList.map((req) => (
           <div
             key={req.id}
-            className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-start justify-between gap-5"
+            className="p-6 rounded-2xl bg-[#121216] border border-white/[0.08] flex flex-col md:flex-row md:items-start justify-between gap-5"
           >
             <div className="flex items-start gap-4 flex-1">
               <div className="relative flex-shrink-0">
                 <img
                   src={req.senderAvatar}
                   alt={req.senderName}
-                  className="w-14 h-14 rounded-full object-cover border-2 border-white shadow-xs"
+                  className="w-14 h-14 rounded-full object-cover border-2 border-white/20 filter grayscale contrast-[1.1]"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-mercury-500 text-white rounded-full border-2 border-white flex items-center justify-center text-[8px] font-black">
+                <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#F59E0B] text-zinc-950 rounded-full border-2 border-[#121216] flex items-center justify-center text-[8px] font-black">
                   ✓
                 </span>
               </div>
@@ -87,38 +87,38 @@ export default function RequestsPage() {
               <div className="space-y-2 flex-1">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-base font-extrabold text-slate-900">
+                    <span className="text-base font-extrabold text-white font-display">
                       {req.senderName}
                     </span>
-                    <span className="text-xs bg-sky-100 text-sky-800 font-bold px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-mono bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/25 font-bold px-2.5 py-0.5 rounded">
                       {req.senderCompany} Verified ✓
                     </span>
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-mono text-zinc-400">
                       {req.senderRole}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    For: <span className="font-bold text-slate-600">{req.listingTitle}</span> ({req.society})
+                  <div className="text-xs text-zinc-400 mt-1">
+                    For: <span className="font-semibold text-zinc-200">{req.listingTitle}</span> ({req.society})
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed font-medium">
+                <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs text-zinc-300 leading-relaxed font-sans">
                   &quot;{req.message}&quot;
                 </div>
 
                 {req.status === "accepted" && req.whatsappNumber && (
-                  <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-emerald-600" />
+                      <Phone className="w-4 h-4 text-emerald-400" />
                       <span>
-                        Direct WhatsApp Unlocked: <b>{req.whatsappNumber}</b>
+                        Direct WhatsApp Unlocked: <b className="text-white">{req.whatsappNumber}</b>
                       </span>
                     </div>
                     <a
                       href={`https://wa.me/${req.whatsappNumber.replace(/[^0-9]/g, "")}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-700 flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-mono font-bold text-[11px] hover:bg-emerald-500 flex items-center gap-1"
                     >
                       <span>Open Chat</span>
                       <ExternalLink className="w-3 h-3" />
@@ -129,29 +129,29 @@ export default function RequestsPage() {
             </div>
 
             {/* Actions */}
-            <div className="flex md:flex-col items-center justify-end gap-2 flex-shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
+            <div className="flex md:flex-col items-center justify-end gap-2 flex-shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-white/[0.08]">
               {req.status === "pending" ? (
                 <>
                   <button
                     onClick={() => handleAction(req.id, "accepted")}
-                    className="flex-1 md:flex-initial px-5 py-2.5 rounded-full bg-mercury-600 text-white font-bold text-xs shadow-md shadow-mercury-500/20 hover:bg-mercury-700 transition-colors flex items-center justify-center gap-1.5"
+                    className="flex-1 md:flex-initial px-5 py-2.5 rounded-lg btn-gradient-amber text-zinc-950 font-bold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Accept &amp; Unlock Contact</span>
+                    <span>Accept &amp; Unlock</span>
                   </button>
                   <button
                     onClick={() => handleAction(req.id, "declined")}
-                    className="px-4 py-2 rounded-full border border-slate-200 text-slate-500 hover:text-slate-700 text-xs font-semibold"
+                    className="px-4 py-2 rounded-lg border border-white/[0.1] bg-[#18181D] text-zinc-400 hover:text-white text-xs font-mono"
                   >
                     Decline
                   </button>
                 </>
               ) : (
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-extrabold capitalize ${
+                  className={`px-3 py-1 rounded-md text-xs font-mono uppercase font-bold ${
                     req.status === "accepted"
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"
+                      : "bg-white/[0.05] text-zinc-400 border border-white/[0.08]"
                   }`}
                 >
                   {req.status}

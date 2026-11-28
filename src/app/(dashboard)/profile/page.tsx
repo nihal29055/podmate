@@ -68,10 +68,10 @@ export default function ProfilePage() {
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-display">
             My Verified Profile
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-zinc-400 mt-0.5 font-sans">
             Your credentials and roommate compatibility profile.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function ProfilePage() {
         {editing ? (
           <button
             onClick={handleSave}
-            className="px-5 py-2.5 rounded-full bg-mercury-600 text-white font-bold text-xs shadow-md shadow-mercury-500/20 hover:bg-mercury-700 flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-lg btn-gradient-amber text-zinc-950 font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-1.5"
           >
             <Save className="w-4 h-4" />
             <span>Save Profile</span>
@@ -87,30 +87,30 @@ export default function ProfilePage() {
         ) : (
           <button
             onClick={() => setEditing(true)}
-            className="px-4 py-2 rounded-full border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 flex items-center gap-1.5"
+            className="px-4 py-2 rounded-lg border border-white/[0.1] bg-[#121216] text-zinc-200 font-mono text-xs uppercase hover:border-white/25 flex items-center gap-1.5"
           >
-            <Edit className="w-4 h-4" />
+            <Edit className="w-4 h-4 text-[#F59E0B]" />
             <span>Edit Habits</span>
           </button>
         )}
       </div>
 
       {savedNotice && (
-        <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300 font-bold flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           <span>Profile changes saved successfully!</span>
         </div>
       )}
 
       {/* Profile Card Header */}
-      <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+      <div className="p-6 rounded-2xl bg-[#121216] border border-white/[0.08] flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
         <div className="relative">
           <img
             src={user.avatar}
             alt={user.name}
-            className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md"
+            className="w-20 h-20 rounded-full object-cover border-2 border-white/20 filter grayscale contrast-[1.1]"
           />
-          <span className="absolute bottom-0 right-0 w-5 h-5 bg-mercury-500 text-white rounded-full border-2 border-white flex items-center justify-center text-[10px] font-black">
+          <span className="absolute bottom-0 right-0 w-5 h-5 bg-[#F59E0B] text-zinc-950 rounded-full border-2 border-[#121216] flex items-center justify-center text-[10px] font-black">
             ✓
           </span>
         </div>
@@ -118,8 +118,8 @@ export default function ProfilePage() {
         <div className="space-y-2 flex-1">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-xl font-black text-slate-900">{user.name}</h2>
-              <div className="text-xs text-slate-500 font-medium">{user.role}</div>
+              <h2 className="text-xl font-extrabold text-white font-display">{user.name}</h2>
+              <div className="text-xs text-zinc-400 font-mono">{user.role}</div>
             </div>
             <div className="flex items-center gap-2">
               <VerificationBadge type="corporate" companyOrCollege={user.company} size="md" />
@@ -127,30 +127,30 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs text-slate-500">
-            <span className="flex items-center gap-1">
-              <Mail className="w-3.5 h-3.5 text-mercury-600" />
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs text-zinc-400">
+            <span className="flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[#F59E0B]" />
               {user.email}
             </span>
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-mercury-600" />
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#F59E0B]" />
               Whitefield (ITPL corridor)
             </span>
           </div>
         </div>
       </div>
 
-      {/* Sun (1) Gold Boost Card */}
-      <div className="p-5 rounded-3xl bg-sun-50 border border-sun-200 flex items-start gap-3.5">
-        <div className="w-10 h-10 rounded-2xl bg-sun-500 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+      {/* Amber Boost Card */}
+      <div className="p-5 rounded-2xl bg-[#F59E0B]/10 border border-[#F59E0B]/25 flex items-start gap-3.5">
+        <div className="w-10 h-10 rounded-xl bg-[#F59E0B] text-zinc-950 flex items-center justify-center flex-shrink-0">
           <Sparkles className="w-5 h-5" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-sm font-extrabold text-sun-900">
-            Sun (1) Premium Verification Status: 3.5x Match Boost Active
+          <h3 className="text-sm font-extrabold text-[#FBBF24] font-display">
+            Premium Verification Status: 3.5x Match Boost Active
           </h3>
-          <p className="text-xs text-sun-800 leading-relaxed font-normal">
-            Your verified corporate email from <b>{user.company}</b> elevates
+          <p className="text-xs text-zinc-300 leading-relaxed font-sans">
+            Your verified corporate email from <b className="text-white">{user.company}</b> elevates
             your listings and requests to the top of the search feed. You are
             100% immune from broker scrutiny.
           </p>
@@ -159,42 +159,42 @@ export default function ProfilePage() {
 
       {/* Habits & Details Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="p-6 rounded-2xl bg-[#121216] border border-white/[0.08] space-y-4">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-400">
             Living Habits &amp; Preferences
           </h3>
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs py-1 border-b border-slate-100">
-              <span className="text-slate-500 font-medium">Dietary Preference:</span>
-              <span className="font-bold text-slate-800">Vegetarian Only 🥗</span>
+            <div className="flex items-center justify-between text-xs py-1.5 border-b border-white/[0.06]">
+              <span className="text-zinc-400 font-medium">Dietary Preference:</span>
+              <span className="font-bold text-white">Vegetarian Only 🥗</span>
             </div>
-            <div className="flex items-center justify-between text-xs py-1 border-b border-slate-100">
-              <span className="text-slate-500 font-medium">Smoking Policy:</span>
-              <span className="font-bold text-slate-800">Strictly Non-Smoker 🚭</span>
+            <div className="flex items-center justify-between text-xs py-1.5 border-b border-white/[0.06]">
+              <span className="text-zinc-400 font-medium">Smoking Policy:</span>
+              <span className="font-bold text-white">Strictly Non-Smoker 🚭</span>
             </div>
-            <div className="flex items-center justify-between text-xs py-1 border-b border-slate-100">
-              <span className="text-slate-500 font-medium">Sleep Habit:</span>
-              <span className="font-bold text-slate-800">Early Bird (10pm - 6am) 🌅</span>
+            <div className="flex items-center justify-between text-xs py-1.5 border-b border-white/[0.06]">
+              <span className="text-zinc-400 font-medium">Sleep Habit:</span>
+              <span className="font-bold text-white">Early Bird (10pm - 6am) 🌅</span>
             </div>
-            <div className="flex items-center justify-between text-xs py-1">
-              <span className="text-slate-500 font-medium">Monthly Target Budget:</span>
+            <div className="flex items-center justify-between text-xs py-1.5">
+              <span className="text-zinc-400 font-medium">Monthly Target Budget:</span>
               {editing ? (
                 <input
                   type="number"
                   value={budget}
                   onChange={(e) => setBudget(Number(e.target.value))}
-                  className="w-28 px-2 py-1 text-xs border rounded-lg font-bold"
+                  className="w-28 px-2.5 py-1 text-xs border border-white/[0.12] bg-[#18181D] text-white rounded-lg font-mono font-bold focus:outline-none focus:border-[#F59E0B]"
                 />
               ) : (
-                <span className="font-bold text-mercury-600">₹{budget.toLocaleString()}/mo</span>
+                <span className="font-bold text-[#F59E0B] font-mono">₹{budget.toLocaleString()}/mo</span>
               )}
             </div>
           </div>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="p-6 rounded-2xl bg-[#121216] border border-white/[0.08] space-y-4">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-400">
             About You &amp; Bio
           </h3>
 
@@ -203,10 +203,10 @@ export default function ProfilePage() {
               rows={4}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full p-3 text-xs rounded-xl border border-slate-200 bg-moon-pure font-medium"
+              className="w-full p-3 text-xs rounded-xl border border-white/[0.12] bg-[#18181D] text-white font-medium focus:outline-none focus:border-[#F59E0B]"
             />
           ) : (
-            <p className="text-xs text-slate-600 leading-relaxed font-normal bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <p className="text-xs text-zinc-300 leading-relaxed font-sans bg-white/[0.03] p-4 rounded-xl border border-white/[0.06]">
               &quot;{user.bio}&quot;
             </p>
           )}
@@ -214,10 +214,10 @@ export default function ProfilePage() {
           <div className="pt-2">
             <Link
               href="/verify-work"
-              className="text-xs font-bold text-mercury-600 hover:text-mercury-700 flex items-center gap-1"
+              className="text-xs font-mono font-bold text-[#F59E0B] hover:text-[#FBBF24] flex items-center gap-1.5"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>Update Corporate Email or College ID</span>
+              <span>UPDATE CORPORATE EMAIL OR COLLEGE ID</span>
             </Link>
           </div>
         </div>

@@ -9,7 +9,29 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ["'Plus Jakarta Sans'", "sans-serif"],
+        sans: ["'Inter'", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
+      },
       colors: {
+        obsidian: {
+          DEFAULT: "#09090B",
+          surface: "#121216",
+          border: "rgba(255, 255, 255, 0.08)",
+          hover: "rgba(255, 255, 255, 0.25)",
+        },
+        alabaster: {
+          DEFAULT: "#F8F9FA",
+          card: "#FFFFFF",
+          border: "#E5E7EB",
+          muted: "#4B5563",
+        },
+        amberAccent: {
+          light: "#FBBF24",
+          DEFAULT: "#F59E0B",
+          dark: "#EA580C",
+        },
         // Moon (2) - Pearl White / Clean Off-White Backgrounds & Surfaces
         moon: {
           DEFAULT: "#F8FAFC",

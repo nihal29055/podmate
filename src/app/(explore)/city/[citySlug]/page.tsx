@@ -44,22 +44,23 @@ export default function CityExplorePage() {
   }, [citySlug]);
 
   return (
-    <div className="min-h-screen bg-moon flex flex-col justify-between">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col justify-between">
       <Navbar onOpenInbox={() => setIsInboxOpen(true)} />
 
       <main className="flex-1">
         {/* City Hero */}
-        <section className="bg-gradient-to-b from-mercury-50/60 via-moon to-moon py-10 border-b border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-mercury-800 bg-mercury-100/70 px-3 py-1 rounded-full border border-mercury-200">
-              <Sparkles className="w-3.5 h-3.5 text-mercury-600" />
-              <span>Silicon Valley of India • 100% Verified Community</span>
+        <section className="bg-[#09090B] bg-dot-grid bg-radial-spotlight py-14 border-b border-white/[0.08]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono tracking-[0.08em] uppercase font-semibold text-[#F59E0B] bg-[#F59E0B]/10 px-3.5 py-1 rounded-full border border-[#F59E0B]/30">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>SILICON VALLEY OF INDIA • 100% VERIFIED COMMUNITY</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Coliving Pods &amp; Flatmates in {cityName}
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-display">
+              Coliving Pods &amp; Flatmates in{" "}
+              <span className="text-gradient-amber">{cityName}</span>
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
+            <p className="text-sm text-zinc-400 max-w-2xl leading-relaxed font-sans">
               Explore shared apartments and verified flatmates near major tech corridors.
               0% middleman brokerage. Direct connections with working professionals.
             </p>
@@ -70,33 +71,33 @@ export default function CityExplorePage() {
                 <Link
                   key={park.id}
                   href={`/city/${citySlug}/${park.slug}`}
-                  className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-mercury-400 hover:shadow-md transition-all flex flex-col justify-between group"
+                  className="dark-card-surface p-5 rounded-2xl flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-bold text-mercury-700 bg-mercury-50 px-2 py-0.5 rounded-full">
-                        {park.activeListingsCount} Available Rooms
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-mono font-bold text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/20 px-2.5 py-0.5 rounded uppercase">
+                        {park.activeListingsCount} Rooms
                       </span>
-                      <span className="text-xs font-black text-slate-900">
+                      <span className="text-xs font-extrabold text-white font-display">
                         {park.avgRent}
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-sm text-slate-900 group-hover:text-mercury-700 transition-colors">
+                    <h3 className="font-bold text-sm text-white group-hover:text-[#FBBF24] transition-colors font-display">
                       {park.name}
                     </h3>
-                    <div className="text-xs text-slate-500 flex items-center gap-1 mt-1 font-medium">
-                      <MapPin className="w-3.5 h-3.5 text-mercury-600 flex-shrink-0" />
+                    <div className="text-xs text-zinc-400 flex items-center gap-1 mt-1 font-sans">
+                      <MapPin className="w-3.5 h-3.5 text-[#F59E0B] flex-shrink-0" />
                       <span>{park.area}</span>
                     </div>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-slate-400">
+                  <div className="pt-3 mt-3 border-t border-white/[0.08] flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-zinc-500">
                       {park.companies.slice(0, 2).join(", ")}
                     </span>
-                    <span className="text-xs font-bold text-mercury-600 group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                      <span>Explore</span>
+                    <span className="text-xs font-mono font-bold text-[#F59E0B] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                      <span>EXPLORE</span>
                       <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>

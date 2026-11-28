@@ -74,47 +74,46 @@ export default function VerifyWorkPage() {
   };
 
   return (
-    <div className="min-h-screen bg-moon flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#09090B] bg-dot-grid bg-radial-spotlight text-zinc-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full mx-auto">
         <div className="text-center mb-6">
-          <Link href="/" className="inline-flex items-center gap-2 group mb-2">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-mercury-600 to-mercury-500 flex items-center justify-center text-white font-black text-xl shadow-xs">
+          <Link href="/" className="inline-flex items-center gap-2.5 group mb-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#EA580C] flex items-center justify-center text-zinc-950 font-black text-xl shadow-[0_0_20px_rgba(245,158,11,0.25)]">
               P
             </div>
-            <div className="text-2xl font-black text-slate-800">
-              <span>Pod</span>
-              <span className="text-mercury-600">Mate</span>
+            <div className="text-2xl font-extrabold text-white font-display">
+              POD<span className="text-gradient-amber">MATE</span>
             </div>
           </Link>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-display">
             Verify Corporate Identity
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-zinc-400 mt-1.5 font-sans">
             Unlock the official verified corporate badge &amp; 3.5x reach boost.
           </p>
         </div>
 
-        <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-200/80 space-y-5">
+        <div className="bg-[#121216] p-6 sm:p-8 rounded-2xl shadow-2xl border border-white/[0.08] space-y-5">
           {/* Method Tabs */}
           <div className="grid grid-cols-3 gap-2">
             <button
               onClick={() => setActiveTab("work")}
-              className={`py-2 px-1 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 transition-all ${
+              className={`py-2.5 px-1 text-[11px] font-mono uppercase tracking-wider rounded-xl border flex items-center justify-center gap-1.5 transition-all ${
                 activeTab === "work"
-                  ? "bg-mercury-600 text-white border-mercury-600 shadow-xs"
-                  : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                  ? "bg-[#F59E0B] text-zinc-950 border-[#F59E0B] font-bold"
+                  : "bg-[#18181D] text-zinc-400 border-white/[0.08] hover:text-white"
               }`}
             >
               <Mail className="w-3.5 h-3.5" />
-              <span>Work Email</span>
+              <span>Work</span>
             </button>
 
             <button
               onClick={() => setActiveTab("linkedin")}
-              className={`py-2 px-1 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 transition-all ${
+              className={`py-2.5 px-1 text-[11px] font-mono uppercase tracking-wider rounded-xl border flex items-center justify-center gap-1.5 transition-all ${
                 activeTab === "linkedin"
-                  ? "bg-[#0a66c2] text-white border-[#0a66c2] shadow-xs"
-                  : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                  ? "bg-[#0a66c2] text-white border-[#0a66c2] font-bold"
+                  : "bg-[#18181D] text-zinc-400 border-white/[0.08] hover:text-white"
               }`}
             >
               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -125,19 +124,19 @@ export default function VerifyWorkPage() {
 
             <button
               onClick={() => setActiveTab("student")}
-              className={`py-2 px-1 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 transition-all ${
+              className={`py-2.5 px-1 text-[11px] font-mono uppercase tracking-wider rounded-xl border flex items-center justify-center gap-1.5 transition-all ${
                 activeTab === "student"
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                  : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                  ? "bg-[#F59E0B] text-zinc-950 border-[#F59E0B] font-bold"
+                  : "bg-[#18181D] text-zinc-400 border-white/[0.08] hover:text-white"
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" />
-              <span>Student ID</span>
+              <span>Student</span>
             </button>
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-300 font-medium">
               {error}
             </div>
           )}
@@ -145,7 +144,7 @@ export default function VerifyWorkPage() {
           {!otpSent ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-1.5">
                   Corporate Work Email
                 </label>
                 <div className="relative">
@@ -155,21 +154,21 @@ export default function VerifyWorkPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@capgemini.com"
-                    className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-moon-pure font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-mercury-500"
+                    className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-white/[0.08] bg-[#18181D] font-medium text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#F59E0B]"
                   />
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
-                <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-mercury-600" />
+                <div className="mt-2 flex items-center gap-1.5 text-[11px] text-zinc-400 font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#F59E0B]" />
                   <span>Personal domains like Gmail &amp; Yahoo are blocked.</span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-sun-50/80 border border-sun-200/80 flex items-start gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-sun-500 text-white flex-shrink-0 flex items-center justify-center mt-0.5">
+              <div className="p-3.5 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/25 flex items-start gap-2.5">
+                <div className="w-6 h-6 rounded-lg bg-[#F59E0B] text-zinc-950 flex-shrink-0 flex items-center justify-center mt-0.5">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
-                <div className="text-[11px] text-sun-900 leading-relaxed font-medium">
+                <div className="text-[11px] text-zinc-300 leading-relaxed font-medium">
                   Verified employees receive direct inquiries from other techies
                   at Capgemini, Amazon, TCS, Google, and Infosys.
                 </div>
@@ -178,7 +177,7 @@ export default function VerifyWorkPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-full bg-gradient-to-r from-mercury-600 to-mercury-500 text-white font-bold text-xs shadow-md shadow-mercury-500/20 hover:opacity-95 transition-all flex items-center justify-center gap-1.5 active:scale-95"
+                className="w-full py-3 rounded-lg btn-gradient-amber text-zinc-950 font-bold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 active:scale-95"
               >
                 <span>{loading ? "Sending OTP Code..." : "Send Verification Code"}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -186,12 +185,12 @@ export default function VerifyWorkPage() {
             </form>
           ) : (
             <form onSubmit={handleConfirmOtp} className="space-y-4">
-              <div className="p-3 rounded-2xl bg-mercury-50 border border-mercury-200 text-xs text-mercury-900 font-medium">
+              <div className="p-3 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/25 text-xs text-[#FBBF24] font-medium">
                 Code sent to <b>{email}</b>. Company identified: <b>{verifiedCompany}</b>. (Demo OTP: <b>123456</b>)
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-1.5">
                   Enter 6-Digit OTP
                 </label>
                 <input
@@ -201,14 +200,14 @@ export default function VerifyWorkPage() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="123456"
-                  className="w-full text-center tracking-widest text-lg py-2.5 rounded-xl border border-slate-200 font-black text-slate-800 focus:outline-none focus:ring-2 focus:ring-mercury-500"
+                  className="w-full text-center tracking-widest text-lg py-2.5 rounded-xl border border-white/[0.08] bg-[#18181D] font-mono font-bold text-white focus:outline-none focus:border-[#F59E0B]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-full bg-gradient-to-r from-mercury-600 to-mercury-500 text-white font-bold text-xs shadow-md shadow-mercury-500/20 hover:opacity-95 transition-all flex items-center justify-center gap-1.5 active:scale-95"
+                className="w-full py-3 rounded-lg btn-gradient-amber text-zinc-950 font-bold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 active:scale-95"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Confirm &amp; Unlock Verified Badge</span>

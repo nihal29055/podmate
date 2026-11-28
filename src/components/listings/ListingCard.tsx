@@ -7,12 +7,9 @@ import {
   MapPin,
   Car,
   ShieldCheck,
-  CheckCircle2,
   Sparkles,
-  Wifi,
-  Wind,
-  Dumbbell,
-  ArrowRight,
+  ArrowUpRight,
+  MessageSquare,
 } from "lucide-react";
 import { Listing } from "@/types";
 
@@ -49,47 +46,48 @@ export default function ListingCard({
   return (
     <div
       onClick={() => onSelect?.(listing)}
-      className="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-mercury-300/80 transition-all duration-300 group flex flex-col justify-between cursor-pointer"
+      className="bg-[#121216] rounded-2xl p-4 border border-white/[0.08] hover:border-white/25 hover:-translate-y-1 transition-all duration-300 shadow-xl group flex flex-col justify-between cursor-pointer"
     >
       <div>
-        {/* Media Preview (Dual: Room Photo + Flatmate Card) */}
-        <div className="grid grid-cols-2 gap-2 h-44 relative mb-3">
+        {/* Media Preview (Room Photo + Flatmate Box) */}
+        <div className="grid grid-cols-2 gap-2.5 h-44 relative mb-3.5">
           {/* Room Photo */}
-          <div className="relative rounded-2xl overflow-hidden bg-slate-900">
+          <div className="relative rounded-xl overflow-hidden bg-zinc-900 border border-white/[0.06]">
             <img
               src={listing.roomImage}
               alt={listing.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter grayscale contrast-[1.12]"
             />
-            <span className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-black/65 backdrop-blur-sm text-white text-[10px] font-bold">
-              {listing.roomType === "shared" ? "Shared Room" : "Private Room"}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/80 via-transparent to-transparent" />
+            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#09090B]/85 backdrop-blur-md border border-white/10 text-[#F59E0B] text-[10px] font-mono uppercase tracking-wider font-semibold">
+              {listing.roomType === "shared" ? "SHARED" : "PRIVATE"}
             </span>
           </div>
 
           {/* Flatmate Box */}
-          <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-mercury-50/80 via-sun-50/50 to-moon border border-slate-100 flex flex-col items-center justify-center p-3 text-center">
-            <div className="relative mb-1.5">
+          <div className="relative rounded-xl overflow-hidden bg-[#18181D] border border-white/[0.08] flex flex-col items-center justify-center p-3 text-center">
+            <div className="relative mb-2">
               <img
                 src={listing.flatmateAvatar}
                 alt={listing.flatmateName}
-                className="w-14 h-14 rounded-full object-cover border-2 border-white shadow-xs"
+                className="w-14 h-14 rounded-full object-cover border-2 border-white/20 filter grayscale contrast-[1.1]"
               />
-              <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-sky-500 text-white rounded-full border-2 border-white flex items-center justify-center text-[7px] font-black">
+              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#F59E0B] text-zinc-950 rounded-full border-2 border-[#18181D] flex items-center justify-center text-[8px] font-black">
                 ✓
               </span>
             </div>
-            <div className="text-xs font-extrabold text-slate-800 leading-tight truncate max-w-[120px]">
+            <div className="text-xs font-bold text-white font-display leading-tight truncate max-w-[120px]">
               {listing.flatmateName}
             </div>
-            <div className="text-[10px] text-sky-700 font-bold bg-sky-100/80 px-2 py-0.2 rounded-full mt-1 truncate max-w-[120px]">
-              {listing.company} Verified ✓
+            <div className="text-[10px] font-mono text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/20 px-2 py-0.5 rounded mt-1.5 truncate max-w-[120px]">
+              {listing.company} ✓
             </div>
 
             {/* Heart bookmark button */}
             <button
               type="button"
               onClick={handleSave}
-              className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm shadow-xs flex items-center justify-center text-slate-400 hover:text-rose-500 transition-colors"
+              className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-400 hover:text-rose-400 transition-colors"
               title={saved ? "Remove bookmark" : "Save listing"}
             >
               <Heart
@@ -101,31 +99,31 @@ export default function ListingCard({
           </div>
         </div>
 
-        {/* Price & Society */}
-        <div className="flex items-center justify-between mb-1.5">
-          <div className="text-lg font-black text-slate-900">
+        {/* Price & Zero Broker Pill */}
+        <div className="flex items-center justify-between mb-2">
+          <div className="text-lg font-extrabold text-white font-display tracking-tight">
             {rentFormatted}
           </div>
-          <div className="text-xs font-bold text-mercury-700 bg-mercury-50 px-2.5 py-0.5 rounded-full border border-mercury-200">
-            0% Brokerage
+          <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">
+            0% BROKERAGE
           </div>
         </div>
 
         {/* Title */}
-        <h3 className="text-sm font-bold text-slate-800 line-clamp-1 mb-1 group-hover:text-mercury-700 transition-colors">
+        <h3 className="text-sm font-bold text-zinc-100 font-display line-clamp-1 mb-1.5 group-hover:text-[#FBBF24] transition-colors">
           {listing.title}
         </h3>
 
-        {/* Location & Society */}
-        <div className="flex items-center gap-1 text-xs text-slate-500 mb-2 font-medium">
-          <MapPin className="w-3.5 h-3.5 text-mercury-600 flex-shrink-0" />
+        {/* Location */}
+        <div className="flex items-center gap-1.5 text-xs text-zinc-400 mb-2.5">
+          <MapPin className="w-3.5 h-3.5 text-[#F59E0B] flex-shrink-0" />
           <span className="truncate">{listing.location}</span>
         </div>
 
         {/* Commute note */}
         {listing.commute && (
-          <div className="flex items-center gap-1 text-[11px] text-sky-800 bg-sky-50/80 px-2.5 py-1 rounded-xl mb-3 font-semibold">
-            <Car className="w-3 h-3 text-sky-600 flex-shrink-0" />
+          <div className="flex items-center gap-1.5 text-[11px] text-zinc-300 bg-white/[0.04] border border-white/[0.06] px-2.5 py-1.5 rounded-lg mb-3 font-mono">
+            <Car className="w-3 h-3 text-[#F59E0B] flex-shrink-0" />
             <span className="truncate">{listing.commute}</span>
           </div>
         )}
@@ -136,27 +134,28 @@ export default function ListingCard({
             {listing.preferences?.slice(0, 2).map((pref, i) => (
               <span
                 key={i}
-                className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium"
+                className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-zinc-300"
               >
                 {pref}
               </span>
             ))}
           </div>
-          <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full flex-shrink-0">
-            {listing.matchScore}% Match
+          <span className="text-[10px] font-mono font-bold text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/20 px-2 py-0.5 rounded flex-shrink-0 flex items-center gap-1">
+            <Sparkles className="w-2.5 h-2.5" />
+            {listing.matchScore}%
           </span>
         </div>
       </div>
 
       {/* Action Footer */}
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+      <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
         <Link
           href={`/listing/${listing.id}`}
           onClick={(e) => e.stopPropagation()}
-          className="text-xs font-bold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-1"
+          className="text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white px-2 py-1 rounded hover:bg-white/[0.04] transition-colors flex items-center gap-1"
         >
-          <span>Details</span>
-          <ArrowRight className="w-3 h-3" />
+          <span>DETAILS</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#F59E0B]" />
         </Link>
 
         {onMessage && (
@@ -166,14 +165,13 @@ export default function ListingCard({
               e.stopPropagation();
               onMessage(listing);
             }}
-            className="px-4 py-2 rounded-full bg-gradient-to-r from-mercury-600 to-mercury-500 text-white font-bold text-xs shadow-sm shadow-mercury-500/20 hover:opacity-95 active:scale-95 transition-all flex items-center gap-1.5"
+            className="btn-gradient-amber text-zinc-950 font-bold text-xs px-3.5 py-1.5 rounded-lg active:scale-95 transition-all flex items-center gap-1.5"
           >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Message</span>
+            <MessageSquare className="w-3 h-3" />
+            <span>CONNECT</span>
           </button>
         )}
       </div>
     </div>
   );
 }
-

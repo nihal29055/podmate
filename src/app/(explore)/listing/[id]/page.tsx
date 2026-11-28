@@ -70,44 +70,45 @@ export default function ListingDetailPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-moon flex flex-col justify-between">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col justify-between">
       <Navbar onOpenInbox={() => setIsInboxOpen(true)} />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full space-y-8">
         {/* Back Link */}
         <Link
           href="/search"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to All Listings</span>
+          <ArrowLeft className="w-4 h-4 text-[#F59E0B]" />
+          <span>BACK TO ALL LISTINGS</span>
         </Link>
 
         {/* Gallery */}
         <div className="space-y-3">
-          <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden bg-slate-900 shadow-md">
+          <div className="relative h-80 sm:h-96 rounded-2xl overflow-hidden bg-[#121216] border border-white/[0.08] shadow-2xl">
             <img
               src={images[activeImageIndex]}
               alt={listing.title}
               className="w-full h-full object-cover"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/80 via-transparent to-transparent pointer-events-none" />
             <div className="absolute top-4 right-4 flex items-center gap-2">
               <button
                 onClick={() => setIsSaved(!isSaved)}
-                className={`p-2.5 rounded-full backdrop-blur-md transition-colors ${
+                className={`p-2.5 rounded-full backdrop-blur-md border transition-colors ${
                   isSaved
-                    ? "bg-rose-500 text-white"
-                    : "bg-black/40 text-white hover:bg-black/60"
+                    ? "bg-rose-500 border-rose-400 text-white"
+                    : "bg-[#09090B]/70 border-white/15 text-white hover:bg-[#09090B]"
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isSaved ? "fill-white" : ""}`} />
               </button>
             </div>
-            <div className="absolute bottom-4 left-4 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-bold flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-mercury-400" />
+            <div className="absolute bottom-4 left-4 px-4 py-1.5 rounded-lg bg-[#09090B]/80 backdrop-blur-md border border-white/10 text-white text-xs font-mono flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#F59E0B]" />
               <span>{listing.society}</span>
             </div>
-            <div className="absolute bottom-4 right-4 px-5 py-2 rounded-full bg-mercury-600 text-white text-lg font-black shadow-lg">
+            <div className="absolute bottom-4 right-4 px-5 py-2 rounded-lg btn-gradient-amber text-zinc-950 text-lg font-extrabold font-display shadow-lg">
               ₹{listing.rent.toLocaleString()}/mo
             </div>
           </div>
@@ -119,8 +120,8 @@ export default function ListingDetailPage() {
                 onClick={() => setActiveImageIndex(i)}
                 className={`w-24 h-16 rounded-xl overflow-hidden border-2 transition-all ${
                   activeImageIndex === i
-                    ? "border-mercury-500 scale-105"
-                    : "border-transparent opacity-70 hover:opacity-100"
+                    ? "border-[#F59E0B] scale-105"
+                    : "border-white/[0.08] opacity-60 hover:opacity-100"
                 }`}
               >
                 <img src={img} alt="" className="w-full h-full object-cover" />
@@ -130,56 +131,56 @@ export default function ListingDetailPage() {
         </div>
 
         {/* Title & Info */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-mercury-800 bg-mercury-50 border border-mercury-200 px-3 py-0.5 rounded-full">
-              Verified Listing
+            <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/25 px-3 py-0.5 rounded-full">
+              VERIFIED LISTING
             </span>
-            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
-              {listing.matchScore}% Match
+            <span className="text-[11px] font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
+              {listing.matchScore}% MATCH
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display">
             {listing.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-mercury-600" />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-400">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#F59E0B]" />
               {listing.location}
             </span>
-            <span className="flex items-center gap-1 text-sky-700 font-semibold bg-sky-50 px-2.5 py-0.5 rounded-full">
-              <Car className="w-3.5 h-3.5 text-sky-600" />
+            <span className="flex items-center gap-1.5 text-zinc-200 font-mono bg-[#121216] border border-white/[0.08] px-3 py-1 rounded-lg">
+              <Car className="w-3.5 h-3.5 text-[#F59E0B]" />
               5 mins to ITPL Tech Park
             </span>
           </div>
         </div>
 
         {/* Lister Profile Card */}
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div className="p-6 rounded-2xl bg-[#121216] border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="flex items-center gap-4">
             <div className="relative">
               <img
                 src={listing.flatmateAvatar}
                 alt={listing.flatmateName}
-                className="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md"
+                className="w-16 h-16 rounded-full object-cover border-2 border-white/20 filter grayscale contrast-[1.1]"
               />
-              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-mercury-500 text-white rounded-full border-2 border-white flex items-center justify-center text-[9px] font-black">
+              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#F59E0B] text-zinc-950 rounded-full border-2 border-[#121216] flex items-center justify-center text-[9px] font-black">
                 ✓
               </span>
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-base font-extrabold text-slate-900">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-base font-extrabold text-white font-display">
                   {listing.flatmateName}
                 </span>
-                <span className="text-xs bg-sky-100 text-sky-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <Briefcase className="w-3 h-3 text-sky-700" />
+                <span className="text-[11px] font-mono bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/25 font-bold px-2.5 py-0.5 rounded flex items-center gap-1">
+                  <Briefcase className="w-3 h-3" />
                   {listing.company} Verified ✓
                 </span>
               </div>
-              <div className="text-xs text-slate-500 font-medium mt-0.5">
+              <div className="text-xs text-zinc-400 font-sans mt-1">
                 {listing.flatmateRole} • Non-smoker • Vegetarian friendly
               </div>
             </div>
@@ -187,7 +188,7 @@ export default function ListingDetailPage() {
 
           <button
             onClick={() => setIsConnectOpen(true)}
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-mercury-600 to-mercury-500 text-white font-bold text-xs shadow-md shadow-mercury-500/25 hover:opacity-95 transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3 rounded-lg btn-gradient-amber text-zinc-950 font-bold text-xs uppercase tracking-wider font-mono transition-all flex items-center justify-center gap-2"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>Connect &amp; Unlock WhatsApp</span>
@@ -195,37 +196,41 @@ export default function ListingDetailPage() {
         </div>
 
         {/* Cost Breakdown */}
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+        <div className="p-6 rounded-2xl bg-[#121216] border border-white/[0.08] space-y-4">
+          <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-400">
             Transparent Cost Breakdown (0% Brokerage)
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-              <div className="text-[10px] font-bold text-slate-400">Monthly Rent</div>
-              <div className="text-base font-black text-slate-900 mt-1">
+            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+              <div className="text-[10px] font-mono uppercase text-zinc-500">Monthly Rent</div>
+              <div className="text-base font-extrabold text-white font-display mt-1">
                 ₹{listing.rent.toLocaleString()}/mo
               </div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-              <div className="text-[10px] font-bold text-slate-400">Security Deposit</div>
-              <div className="text-base font-black text-slate-900 mt-1">
+            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+              <div className="text-[10px] font-mono uppercase text-zinc-500">Security Deposit</div>
+              <div className="text-base font-extrabold text-white font-display mt-1">
                 ₹{listing.deposit.toLocaleString()}
               </div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-              <div className="text-[10px] font-bold text-slate-400">Maintenance</div>
-              <div className="text-base font-black text-emerald-600 mt-1">Included</div>
+            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+              <div className="text-[10px] font-mono uppercase text-zinc-500">Maintenance</div>
+              <div className="text-base font-extrabold text-emerald-400 font-display mt-1">
+                Included
+              </div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-mercury-50 border border-mercury-200">
-              <div className="text-[10px] font-bold text-mercury-800">Brokerage Fee</div>
-              <div className="text-base font-black text-mercury-700 mt-1">₹0 (Zero)</div>
+            <div className="p-4 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/25">
+              <div className="text-[10px] font-mono uppercase text-[#F59E0B]">Brokerage Fee</div>
+              <div className="text-base font-extrabold text-[#FBBF24] font-display mt-1">
+                ₹0 (Zero)
+              </div>
             </div>
           </div>
         </div>
 
         {/* Amenities Grid */}
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+        <div className="p-6 rounded-2xl bg-[#121216] border border-white/[0.08] space-y-4">
+          <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-400">
             Amenities &amp; Facilities
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -239,9 +244,9 @@ export default function ListingDetailPage() {
               return (
                 <div
                   key={i}
-                  className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 text-xs font-bold text-slate-700"
+                  className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center gap-2.5 text-xs font-semibold text-zinc-200"
                 >
-                  <Icon className="w-4 h-4 text-mercury-600 flex-shrink-0" />
+                  <Icon className="w-4 h-4 text-[#F59E0B] flex-shrink-0" />
                   <span>{a.label}</span>
                 </div>
               );

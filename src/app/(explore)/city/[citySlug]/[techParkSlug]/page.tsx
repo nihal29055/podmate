@@ -60,38 +60,40 @@ export default function TechParkListingPage() {
   const [activeChatListing, setActiveChatListing] = useState<ListingItem | null>(null);
 
   return (
-    <div className="min-h-screen bg-moon flex flex-col justify-between">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col justify-between">
       <Navbar onOpenInbox={() => setIsInboxOpen(true)} />
 
       <main className="flex-1">
         {/* Tech Park Header */}
-        <section className="bg-gradient-to-b from-mercury-50/70 via-moon to-moon py-8 border-b border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <section className="bg-[#09090B] bg-dot-grid bg-radial-spotlight py-12 border-b border-white/[0.08]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
             <Link
               href={`/city/${citySlug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Bengaluru Hubs</span>
+              <ArrowLeft className="w-4 h-4 text-[#F59E0B]" />
+              <span>BACK TO BENGALURU HUBS</span>
             </Link>
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-1 text-xs font-bold text-mercury-800 bg-mercury-100 px-3 py-0.5 rounded-full mb-2">
-                  <MapPin className="w-3.5 h-3.5 text-mercury-600" />
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-wider uppercase font-semibold text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/25 px-3 py-1 rounded-full mb-3">
+                  <MapPin className="w-3.5 h-3.5" />
                   <span>{park.area}</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                  Flatmates &amp; Rooms near {park.name}
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-display">
+                  Flatmates &amp; Rooms near{" "}
+                  <span className="text-gradient-amber">{park.name}</span>
                 </h1>
-                <p className="text-xs text-slate-500 mt-1">
-                  Average rent: <b className="text-slate-800">{park.avgRent}</b> • {park.activeListingsCount} active tech rooms
+                <p className="text-xs sm:text-sm text-zinc-400 mt-1.5 font-sans">
+                  Average rent: <b className="text-white">{park.avgRent}</b> •{" "}
+                  {park.activeListingsCount} active tech rooms
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs text-xs font-semibold text-slate-700 flex items-center gap-2">
-                  <Train className="w-4 h-4 text-mercury-600" />
+                <div className="p-3.5 rounded-xl bg-[#121216] border border-white/[0.08] text-xs font-mono text-zinc-200 flex items-center gap-2">
+                  <Train className="w-4 h-4 text-[#F59E0B]" />
                   <span>{park.metroStation}</span>
                 </div>
               </div>
@@ -99,16 +101,16 @@ export default function TechParkListingPage() {
 
             {/* Companies Cluster row */}
             <div className="pt-2">
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block mb-1.5">
-                Top Employer Clusters Here:
+              <span className="text-[10px] font-mono uppercase font-bold text-zinc-500 tracking-widest block mb-2">
+                TOP EMPLOYER CLUSTERS HERE:
               </span>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {park.companies.map((c, i) => (
                   <span
                     key={i}
-                    className="text-xs font-bold text-sky-800 bg-sky-50 border border-sky-100 px-3 py-1 rounded-full flex items-center gap-1"
+                    className="text-xs font-mono font-semibold text-zinc-200 bg-[#121216] border border-white/[0.08] px-3 py-1 rounded-lg flex items-center gap-1.5"
                   >
-                    <CheckCircle2 className="w-3 h-3 text-sky-600" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#F59E0B]" />
                     <span>{c}</span>
                   </span>
                 ))}
