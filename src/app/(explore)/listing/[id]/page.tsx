@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import InboxChatDrawer from "@/components/website/InboxChatDrawer";
 import ConnectRequestModal from "@/components/requests/ConnectRequestModal";
 import { initialMockListings } from "@/lib/db/mock-store";
+import { Listing } from "@/types";
 import {
   ArrowLeft,
   MapPin,
@@ -27,12 +28,40 @@ import {
 export default function ListingDetailPage() {
   const params = useParams();
   const id = params?.id as string;
-  const listing = initialMockListings.find((l) => l.id === id) || initialMockListings[0];
+  const [listing, setListing] = useState<Listing>(() =>
+    initialMockListings.find((l) => l.id === id) || initialMockListings[0]
+  );
+  const [loading, setLoading] = useState(false);
 
   const [isSaved, setIsSaved] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isConnectOpen, setIsConnectOpen] = useState(false);
   const [isInboxOpen, setIsInboxOpen] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadListing() {
+      if (!id) return;
+      try {
+        setLoading(true);
+        const res = await fetch(`/api/listings/${id}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.listing && isMounted) {
+            setListing(data.listing);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not fetch listing dynamically:", err);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+    loadListing();
+    return () => {
+      isMounted = false;
+    };
+  }, [id]);
 
   const images = [
     listing.roomImage,

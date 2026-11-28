@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -22,8 +22,43 @@ export default function ProfilePage() {
   const [budget, setBudget] = useState(user.targetBudget);
   const [savedNotice, setSavedNotice] = useState(false);
 
-  const handleSave = () => {
-    setUser((prev) => ({ ...prev, bio, targetBudget: budget }));
+  useEffect(() => {
+    let isMounted = true;
+    async function loadProfile() {
+      try {
+        const res = await fetch("/api/profile");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.profile && isMounted) {
+            setUser(data.profile);
+            setBio(data.profile.bio);
+            setBudget(data.profile.targetBudget);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic profile:", err);
+      }
+    }
+    loadProfile();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const handleSave = async () => {
+    try {
+      const res = await fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bio, targetBudget: budget }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setUser(data.profile);
+      }
+    } catch {
+      setUser((prev) => ({ ...prev, bio, targetBudget: budget }));
+    }
     setEditing(false);
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2000);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
@@ -28,9 +28,32 @@ export default function TechParkListingPage() {
   const park =
     TECH_PARKS.find((p) => p.slug === techParkSlug) || TECH_PARKS[0];
 
-  const filteredListings = initialMockListings.filter(
-    (l) => l.techParkSlug === park.slug || l.location.toLowerCase().includes(park.name.toLowerCase().split(" ")[0])
+  const [filteredListings, setFilteredListings] = useState<ListingItem[]>(() =>
+    initialMockListings.filter(
+      (l) => l.techParkSlug === park.slug || l.location.toLowerCase().includes(park.name.toLowerCase().split(" ")[0])
+    )
   );
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadCorridorListings() {
+      try {
+        const res = await fetch(`/api/listings?techPark=${encodeURIComponent(park.slug)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.listings && isMounted) {
+            setFilteredListings(data.listings);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic corridor listings:", err);
+      }
+    }
+    loadCorridorListings();
+    return () => {
+      isMounted = false;
+    };
+  }, [park.slug]);
 
   const [selectedListing, setSelectedListing] = useState<ListingItem | null>(null);
   const [isInboxOpen, setIsInboxOpen] = useState(false);

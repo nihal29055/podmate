@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
@@ -21,6 +21,27 @@ export default function CityExplorePage() {
   const [selectedListing, setSelectedListing] = useState<ListingItem | null>(null);
   const [isInboxOpen, setIsInboxOpen] = useState(false);
   const [activeChatListing, setActiveChatListing] = useState<ListingItem | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadCityListings() {
+      try {
+        const res = await fetch(`/api/listings?citySlug=${encodeURIComponent(citySlug)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.listings && isMounted) {
+            setListings(data.listings);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic city listings:", err);
+      }
+    }
+    loadCityListings();
+    return () => {
+      isMounted = false;
+    };
+  }, [citySlug]);
 
   return (
     <div className="min-h-screen bg-moon flex flex-col justify-between">

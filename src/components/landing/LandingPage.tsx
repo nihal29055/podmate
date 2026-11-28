@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "../layout/Navbar";
 import Footer from "../layout/Footer";
@@ -15,6 +15,7 @@ import ReportBrokerModal from "../trust/ReportBrokerModal";
 import ConnectRequestModal from "../requests/ConnectRequestModal";
 import InteractiveMap from "../map/InteractiveMap";
 import { TECH_PARKS } from "@/lib/constants/tech-parks";
+import { initialMockListings } from "@/lib/db/mock-store";
 import {
   ShieldCheck,
   Lock,
@@ -33,142 +34,7 @@ import {
 } from "lucide-react";
 
 export default function LandingPage() {
-  const initialListings: ListingItem[] = [
-    {
-      id: "1",
-      title: "Private Master Bedroom in 3BHK Luxury Highrise",
-      rent: "₹12,000/mo",
-      deposit: "₹25,000",
-      location: "Whitefield, Bengaluru",
-      society: "Prestige Shantiniketan",
-      commute: "5 mins walk to ITPL & EPIP Zone",
-      amenities: ["Wi-Fi", "AC", "Gym", "Kitchen"],
-      preferences: ["Non-smoker", "Vegetarian preferred", "Early bird"],
-      roomImage:
-        "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
-      flatmateAvatar:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-      flatmateName: "Priya Sharma",
-      flatmateRole: "Senior Software Engineer",
-      company: "Capgemini",
-      verified: true,
-      matchScore: 96,
-      description:
-        "Fully furnished master bedroom with attached washroom in Prestige Shantiniketan. Flat has high-speed 300Mbps Wi-Fi, daily maid for cleaning, washing machine, and full kitchen setup. Looking for a friendly IT professional.",
-    },
-    {
-      id: "2",
-      title: "Spacious Balcony Room in Gated Techie Society",
-      rent: "₹14,500/mo",
-      deposit: "₹30,000",
-      location: "ITPL Main Rd, Whitefield",
-      society: "Divyasree Republic of Whitefield",
-      commute: "10 mins to Amazon & TCS offices",
-      amenities: ["Wi-Fi", "AC", "Gym", "Kitchen"],
-      preferences: ["Tech Professional", "Pet friendly"],
-      roomImage:
-        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
-      flatmateAvatar:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-      flatmateName: "Amit Kumar",
-      flatmateRole: "Lead SDE",
-      company: "Amazon",
-      verified: true,
-      matchScore: 94,
-      description:
-        "Large sunny bedroom with private attached balcony facing the pool. Swimming pool, gym, badminton court access included. 0% brokerage, dealing directly with flatmates.",
-    },
-    {
-      id: "3",
-      title: "Furnished Single Room near Metro & Tech Parks",
-      rent: "₹11,500/mo",
-      deposit: "₹22,000",
-      location: "Kadugodi, Whitefield",
-      society: "Brigade Woods",
-      commute: "3 mins to Kadugodi Metro Station",
-      amenities: ["Wi-Fi", "AC", "Kitchen"],
-      preferences: ["Female Only", "Quiet vibes", "Non-smoker"],
-      roomImage:
-        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
-      flatmateAvatar:
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
-      flatmateName: "Sneha Patel",
-      flatmateRole: "Data Analyst",
-      company: "Infosys",
-      verified: true,
-      matchScore: 92,
-      description:
-        "Cozy private room in a clean, aesthetic 3BHK flat. All flatmates are verified working women in tech. Gated society with 24/7 power backup and security.",
-    },
-    {
-      id: "4",
-      title: "Premium Room with Attached Bath & Work Desk",
-      rent: "₹15,000/mo",
-      deposit: "₹35,000",
-      location: "EPIP Zone, Whitefield",
-      society: "Brigade Cosmopolis",
-      commute: "Walking distance to Capgemini Campus",
-      amenities: ["Wi-Fi", "AC", "Gym", "Kitchen"],
-      preferences: ["IT Professional", "Non-smoker"],
-      roomImage:
-        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
-      flatmateAvatar:
-        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80",
-      flatmateName: "Rohit Verma",
-      flatmateRole: "Consultant",
-      company: "TCS",
-      verified: true,
-      matchScore: 91,
-      description:
-        "Executive master room with ergonomic work-from-home desk, dual monitor stand setup, inverter backup, and reserved parking. Clean and chill environment.",
-    },
-    {
-      id: "5",
-      title: "Sunlit AC Room with Modular Kitchen & Gym",
-      rent: "₹13,000/mo",
-      deposit: "₹28,000",
-      location: "Hoodi Main Rd, Whitefield",
-      society: "Godrej United",
-      commute: "12 mins to Manyata & ORR shuttles",
-      amenities: ["Wi-Fi", "AC", "Gym", "Kitchen"],
-      preferences: ["Vegetarian preferred", "Clean & tidy"],
-      roomImage:
-        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-      flatmateAvatar:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-      flatmateName: "Ananya Iyer",
-      flatmateRole: "Product Designer",
-      company: "Google",
-      verified: true,
-      matchScore: 97,
-      description:
-        "Bright, airy bedroom in Godrej United. High floor with panoramic views of the city. Kitchen equipped with microwave, air fryer, water purifier, and chimney.",
-    },
-    {
-      id: "6",
-      title: "Budget Room in Chill Techie Flat",
-      rent: "₹10,500/mo",
-      deposit: "₹20,000",
-      location: "Varthur Rd, Whitefield",
-      society: "Sobha Rose",
-      commute: "Near Varthur Police Station & IT Hub",
-      amenities: ["Wi-Fi", "Kitchen", "Gym"],
-      preferences: ["Any / Open", "Friendly vibe"],
-      roomImage:
-        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
-      flatmateAvatar:
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-      flatmateName: "Vikram Rao",
-      flatmateRole: "DevOps Engineer",
-      company: "Microsoft",
-      verified: true,
-      matchScore: 89,
-      description:
-        "Affordable private room with attached bathroom in Sobha Rose. Looking for a chill flatmate who loves weekend gaming, good food, and clean habits.",
-    },
-  ];
-
-  const [listings, setListings] = useState<ListingItem[]>(initialListings);
+  const [listings, setListings] = useState<ListingItem[]>(initialMockListings as unknown as ListingItem[]);
   const [selectedListing, setSelectedListing] = useState<ListingItem | null>(null);
   const [isPostListingOpen, setIsPostListingOpen] = useState(false);
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
@@ -177,6 +43,28 @@ export default function LandingPage() {
   const [isReportOpen, setIsReportOpen] = useState(false);
   const [isConnectOpen, setIsConnectOpen] = useState(false);
   const [connectListing, setConnectListing] = useState<ListingItem | null>(null);
+
+  // Dynamic fetch from API
+  useEffect(() => {
+    let isMounted = true;
+    async function loadListings() {
+      try {
+        const res = await fetch("/api/listings");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.listings && isMounted) {
+            setListings(data.listings);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic listings from API:", err);
+      }
+    }
+    loadListings();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleSelectListing = (listing: ListingItem) => {
     setSelectedListing(listing);
@@ -193,18 +81,31 @@ export default function LandingPage() {
     setIsInboxOpen(true);
   };
 
-  const handleSearch = (keyword: string, city: string, budget: string) => {
-    let filtered = [...initialListings];
-    if (keyword.trim()) {
-      const q = keyword.toLowerCase();
-      filtered = filtered.filter(
-        (l) =>
-          l.title.toLowerCase().includes(q) ||
-          l.company.toLowerCase().includes(q) ||
-          l.location.toLowerCase().includes(q)
-      );
+  const handleSearch = async (keyword: string, city: string, budget: string) => {
+    try {
+      const params = new URLSearchParams();
+      if (keyword.trim()) params.set("q", keyword.trim());
+      if (city && city !== "All") params.set("techPark", city);
+
+      const res = await fetch(`/api/listings?${params.toString()}`);
+      if (res.ok) {
+        const data = await res.json();
+        setListings(data.listings);
+      }
+    } catch {
+      // Fallback local filter
+      let filtered = [...listings];
+      if (keyword.trim()) {
+        const q = keyword.toLowerCase();
+        filtered = filtered.filter(
+          (l) =>
+            l.title.toLowerCase().includes(q) ||
+            l.company.toLowerCase().includes(q) ||
+            l.location.toLowerCase().includes(q)
+        );
+      }
+      setListings(filtered);
     }
-    setListings(filtered);
     document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
   };
 

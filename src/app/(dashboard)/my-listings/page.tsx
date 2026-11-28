@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   PlusCircle,
@@ -14,12 +14,45 @@ import {
   Share2,
 } from "lucide-react";
 import { initialMockListings } from "@/lib/db/mock-store";
+import { Listing } from "@/types";
 
 export default function MyListingsPage() {
-  const [myListings, setMyListings] = useState([initialMockListings[0]]);
+  const [myListings, setMyListings] = useState<Listing[]>(initialMockListings.slice(0, 2));
+  const [loading, setLoading] = useState(false);
 
-  const handleDelete = (id: string) => {
-    setMyListings((prev) => prev.filter((l) => l.id !== id));
+  useEffect(() => {
+    let isMounted = true;
+    async function loadUserListings() {
+      try {
+        setLoading(true);
+        const res = await fetch("/api/listings");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.listings && isMounted) {
+            setMyListings(data.listings);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic listings for dashboard:", err);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+    loadUserListings();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const handleDelete = async (id: string) => {
+    try {
+      const res = await fetch(`/api/listings/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        setMyListings((prev) => prev.filter((l) => l.id !== id));
+      }
+    } catch {
+      setMyListings((prev) => prev.filter((l) => l.id !== id));
+    }
   };
 
   return (

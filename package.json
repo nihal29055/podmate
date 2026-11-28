@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cron:expire": "node scripts/expire-stale-listings.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.1",

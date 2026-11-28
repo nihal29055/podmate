@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   MessageSquare,
   ShieldCheck,
@@ -15,6 +15,27 @@ import { ConnectionRequest } from "@/types";
 
 export default function RequestsPage() {
   const [requestsList, setRequestsList] = useState<ConnectionRequest[]>(initialMockRequests);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadRequests() {
+      try {
+        const res = await fetch("/api/connections/request");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.requests && isMounted) {
+            setRequestsList(data.requests);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic connection requests:", err);
+      }
+    }
+    loadRequests();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleAction = async (id: string, action: "accepted" | "declined") => {
     try {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 export default function CohortsPage() {
-  const companyCohorts = [
+  const [cohortsList, setCohortsList] = useState([
     {
       company: "Capgemini",
       hub: "ITPL & EPIP Zone, Whitefield",
@@ -66,7 +66,28 @@ export default function CohortsPage() {
       color: "from-emerald-600 to-teal-500",
       topSocieties: ["Adarsh Palm Retreat", "Prestige Tech Vista", "SJR Parkway"],
     },
-  ];
+  ]);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadCohorts() {
+      try {
+        const res = await fetch("/api/cohorts");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.cohorts && isMounted) {
+            setCohortsList(data.cohorts);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic cohorts:", err);
+      }
+    }
+    loadCohorts();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-moon flex flex-col justify-between">
@@ -94,7 +115,7 @@ export default function CohortsPage() {
         {/* Cohorts Grid */}
         <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {companyCohorts.map((cohort, i) => (
+            {cohortsList.map((cohort, i) => (
               <div
                 key={i}
                 className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-mercury-300 transition-all flex flex-col justify-between group"

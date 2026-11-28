@@ -1,19 +1,20 @@
 import { NextResponse, NextRequest } from "next/server";
-import { currentUserMock } from "@/lib/db/mock-store";
+import { ProfileRepository } from "@/lib/db/profile-repository";
 
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const path = url.pathname;
 
   if (path.includes("/session")) {
+    const user = await ProfileRepository.getProfile();
     return NextResponse.json({
       user: {
-        id: currentUserMock.id,
-        name: currentUserMock.name,
-        email: currentUserMock.email,
-        image: currentUserMock.avatar,
-        company: currentUserMock.company,
-        verified: currentUserMock.workEmailVerified,
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        image: user.avatar,
+        company: user.company,
+        verified: user.workEmailVerified,
       },
       expires: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
     });

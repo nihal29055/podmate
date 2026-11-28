@@ -24,7 +24,22 @@ export default function SearchPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPark, setSelectedPark] = useState("all");
 
-  const handleFilter = () => {
+  const handleFilter = async () => {
+    try {
+      const params = new URLSearchParams();
+      if (searchQuery.trim()) params.set("q", searchQuery.trim());
+      if (selectedPark !== "all") params.set("techPark", selectedPark);
+
+      const res = await fetch(`/api/listings?${params.toString()}`);
+      if (res.ok) {
+        const data = await res.json();
+        setListings(data.listings);
+        return;
+      }
+    } catch (err) {
+      console.warn("Dynamic search fallback:", err);
+    }
+
     let results = [...initialMockListings];
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();

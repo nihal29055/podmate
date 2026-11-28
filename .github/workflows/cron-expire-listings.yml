@@ -1,17 +1,37 @@
 name: Expire Stale Listings Cron
 
 on:
-  schedule:
-    # Runs every day at midnight UTC
-    - cron: '0 0 * * *'
+  # NOTE: Automated GitHub cron ('0 0 * * *') is disabled to prevent daily failure emails
+  # when GitHub Actions runner minutes/billing are restricted.
+  # Automated cron execution is handled via Vercel Cron (vercel.json) or external webhooks.
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Check stale listings without deleting'
+        required: false
+        default: 'false'
+        type: boolean
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - name: Trigger Listing Expiry Endpoint
-        run: |
-          echo "Automated cleanup check for stale 30+ day listings"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci || npm install --legacy-peer-deps
+
+      - name: Run Stale Listings Expiry Script
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: node scripts/expire-stale-listings.mjs

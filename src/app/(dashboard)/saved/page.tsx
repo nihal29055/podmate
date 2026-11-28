@@ -1,18 +1,59 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Heart, MapPin, Trash2, ArrowRight } from "lucide-react";
 import { initialMockListings } from "@/lib/db/mock-store";
+import { Listing } from "@/types";
 
 export default function SavedRoomsPage() {
-  const [savedListings, setSavedListings] = useState([
+  const [savedListings, setSavedListings] = useState<Listing[]>(() => [
     initialMockListings[1],
     initialMockListings[2],
   ]);
 
+  useEffect(() => {
+    let isMounted = true;
+    async function loadSavedFromStorage() {
+      try {
+        const rawSaved = localStorage.getItem("podmate_saved_ids");
+        if (rawSaved) {
+          const ids: string[] = JSON.parse(rawSaved);
+          if (ids.length > 0) {
+            const fetchedListings: Listing[] = [];
+            for (const id of ids) {
+              const res = await fetch(`/api/listings/${id}`);
+              if (res.ok) {
+                const data = await res.json();
+                if (data.listing) fetchedListings.push(data.listing);
+              }
+            }
+            if (fetchedListings.length > 0 && isMounted) {
+              setSavedListings(fetchedListings);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load dynamic saved rooms:", err);
+      }
+    }
+    loadSavedFromStorage();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const handleRemove = (id: string) => {
-    setSavedListings((prev) => prev.filter((l) => l.id !== id));
+    setSavedListings((prev) => {
+      const next = prev.filter((l) => l.id !== id);
+      try {
+        localStorage.setItem(
+          "podmate_saved_ids",
+          JSON.stringify(next.map((l) => l.id))
+        );
+      } catch {}
+      return next;
+    });
   };
 
   return (

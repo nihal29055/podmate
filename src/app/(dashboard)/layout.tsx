@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -18,6 +18,7 @@ import {
   Compass,
 } from "lucide-react";
 import { currentUserMock } from "@/lib/db/mock-store";
+import { UserProfile } from "@/types";
 
 export default function DashboardLayout({
   children,
@@ -26,6 +27,28 @@ export default function DashboardLayout({
 }>) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<UserProfile>(currentUserMock);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function fetchUser() {
+      try {
+        const res = await fetch("/api/profile");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.profile && isMounted) {
+            setUser(data.profile);
+          }
+        }
+      } catch (err) {
+        console.warn("Sidebar profile fetch error:", err);
+      }
+    }
+    fetchUser();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const navLinks = [
     { label: "My Listings", href: "/my-listings", icon: Home },
@@ -61,7 +84,7 @@ export default function DashboardLayout({
           <div className="p-3.5 rounded-2xl bg-gradient-to-br from-mercury-50/70 to-sun-50/50 border border-mercury-200/80 flex items-center gap-3">
             <div className="relative">
               <img
-                src={currentUserMock.avatar}
+                src={user.avatar}
                 alt="Avatar"
                 className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-xs"
               />
@@ -69,13 +92,13 @@ export default function DashboardLayout({
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-bold text-slate-900 truncate flex items-center gap-1">
-                <span>{currentUserMock.name}</span>
+                <span>{user.name}</span>
                 <span className="text-[9px] bg-mercury-100 text-mercury-800 px-1.5 py-0.2 rounded font-black">
                   ✓
                 </span>
               </div>
               <div className="text-[10px] text-slate-500 truncate">
-                {currentUserMock.company} Verified
+                {user.company} Verified
               </div>
             </div>
           </div>
